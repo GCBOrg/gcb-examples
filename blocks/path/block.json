@@ -1,0 +1,157 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "gcb/path",
+	"title": "Path",
+	"category": "design",
+	"icon": "chart-line",
+	"description": "A line across or down the page with stops along it, each with a box you fill with any blocks. The line draws itself as you scroll and each stop appears as the line reaches it. It can carry a Rider (a picture that travels the line and changes at each box, such as each post's featured image) and can be filled from posts, repeating its boxes once per post: a timeline. On a phone the boxes are a list.",
+	"keywords": [
+		"path",
+		"line",
+		"journey",
+		"road",
+		"timeline",
+		"scroll",
+		"rider",
+		"posts",
+		"featured image"
+	],
+	"textdomain": "gcb",
+	"attributes": {},
+	"providesContext": {
+		"gcb/path-fill": "fill"
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"color": {
+			"text": true,
+			"background": false
+		}
+	},
+	"style": "file:./style.css",
+	"viewScript": "file:./view.js",
+	"example": {
+		"viewportWidth": 1200,
+		"attributes": {
+			"path": {
+				"points": [
+					[
+						-0.05,
+						0.5
+					],
+					[
+						0.25,
+						0.32
+					],
+					[
+						0.5,
+						0.5
+					],
+					[
+						0.75,
+						0.68
+					],
+					[
+						1.05,
+						0.5
+					]
+				],
+				"stops": [
+					{
+						"at": 0.2,
+						"box": [
+							-0.04,
+							-0.06,
+							0.2
+						],
+						"side": "above"
+					},
+					{
+						"at": 0.5,
+						"box": [
+							-0.09,
+							0.05,
+							0.2
+						],
+						"side": "below"
+					},
+					{
+						"at": 0.8,
+						"box": [
+							-0.05,
+							-0.07,
+							0.2
+						],
+						"side": "above"
+					}
+				]
+			},
+			"scroll": 1.5,
+			"align": "wide"
+		},
+		"innerBlocks": [
+			{
+				"name": "gcb/layout-box",
+				"attributes": {},
+				"innerBlocks": [
+					{
+						"name": "core/heading",
+						"attributes": {
+							"content": "Get in touch",
+							"level": 3
+						}
+					},
+					{
+						"name": "core/paragraph",
+						"attributes": {
+							"content": "A short call to hear what you need."
+						}
+					}
+				]
+			},
+			{
+				"name": "gcb/layout-box",
+				"attributes": {},
+				"innerBlocks": [
+					{
+						"name": "core/heading",
+						"attributes": {
+							"content": "We plan the work",
+							"level": 3
+						}
+					},
+					{
+						"name": "core/paragraph",
+						"attributes": {
+							"content": "A clear quote and a timetable."
+						}
+					}
+				]
+			},
+			{
+				"name": "gcb/layout-box",
+				"attributes": {},
+				"innerBlocks": [
+					{
+						"name": "core/heading",
+						"attributes": {
+							"content": "Done and filed",
+							"level": 3
+						}
+					},
+					{
+						"name": "core/paragraph",
+						"attributes": {
+							"content": "Your accounts, on time, every year."
+						}
+					}
+				]
+			}
+		]
+	}
+}

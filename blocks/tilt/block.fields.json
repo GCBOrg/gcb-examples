@@ -1,0 +1,125 @@
+{
+	"controls": [
+		{
+			"id": "panel",
+			"type": "group",
+			"label": "Tilt"
+		},
+		{
+			"id": "ctrl_shape",
+			"type": "select",
+			"label": "Shape",
+			"attributeKey": "shape",
+			"default": "4/5",
+			"parentPanelId": "panel",
+			"options": [
+				{
+					"value": "fill",
+					"label": "Fill its container"
+				},
+				{
+					"value": "16/9",
+					"label": "16 : 9"
+				},
+				{
+					"value": "4/3",
+					"label": "4 : 3"
+				},
+				{
+					"value": "1/1",
+					"label": "1 : 1"
+				},
+				{
+					"value": "4/5",
+					"label": "4 : 5"
+				},
+				{
+					"value": "9/14",
+					"label": "9 : 14"
+				}
+			],
+			"helpText": "Its own shape, or Fill its container: as wide and as tall as the block it is in (a Box with a height, say). Its colour and round corners are in the block's Styles."
+		},
+		{
+			"id": "ctrl_stack",
+			"type": "repeater",
+			"label": "Layers",
+			"attributeKey": "stack",
+			"addButtonLabel": "Add a picture layer",
+			"collapsedTitle": "title",
+			"max": 16,
+			"default": [],
+			"followsInnerBlocks": true,
+			"fields": [
+				{
+					"attributeKey": "image",
+					"type": "image",
+					"label": "Picture",
+					"enableFocalPoint": false,
+					"enableShape": false,
+					"enableTile": false,
+					"enableRepeatOptions": false,
+					"enableFixedBackground": false
+				},
+				{
+					"attributeKey": "depth",
+					"type": "range",
+					"label": "Depth",
+					"default": 3,
+					"min": 0,
+					"max": 10,
+					"step": 1,
+					"helpText": "How far it stands off the card: 0 lies on it, 10 is nearest. The nearer ones slide against the further ones as the card leans."
+				}
+			],
+			"helpText": "What is on it, from the back to the front: drag a row to reorder. Press Place the layers to put each where it goes. A picture layer is a picture; each block you add inside the Tilt appears here as a layer of its own.",
+			"parentPanelId": "panel",
+			"canvas": "card",
+			"rowNotes": {
+				"across": "Where the layer's middle is across the card, 0 (left edge) to 100 (right edge). Default 50.",
+				"down": "Where the layer's middle is down the card, 0 (top) to 100 (foot). Default 50.",
+				"width": "The layer's width as a share of the card's, 5 to 100. Default 60. Its height is its own.",
+				"kind": "\"block\" for a row that is one of the blocks inside the Tilt. Left out for a picture row.",
+				"block": "For a block row: which block inside the Tilt, counted from 0 in the order they are written. Renumber the rows when the blocks inside are added to, removed or reordered.",
+				"_id": "Any short string, different for each row.",
+				"title": "The editor's own, for the row's name in its list. Leave it out.",
+				"ref": "The editor's own. Leave it out.",
+				"image": "For a picture row: the picture. A block row has none (the editor keeps a note of the block's name here; leave it out)."
+			}
+		},
+		{
+			"id": "ctrl_width",
+			"type": "range",
+			"label": "Widest it gets",
+			"attributeKey": "width",
+			"default": 380,
+			"min": 200,
+			"max": 720,
+			"step": 10,
+			"helpText": "In px. It never grows wider than the space it is in. Not used when it fills its container.",
+			"parentPanelId": "panel",
+			"conditionalLogic": {
+				"enabled": true,
+				"rules": [
+					{
+						"field": "shape",
+						"operator": "!=",
+						"value": "fill"
+					}
+				]
+			}
+		},
+		{
+			"id": "ctrl_lean",
+			"type": "range",
+			"label": "How far it leans",
+			"attributeKey": "lean",
+			"default": 14,
+			"min": 2,
+			"max": 30,
+			"step": 1,
+			"helpText": "In degrees, each way.",
+			"parentPanelId": "panel"
+		}
+	]
+}

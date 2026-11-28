@@ -1,0 +1,15 @@
+/* Scene: the block is the stretch of page the scene runs for (its stage, and as long again as it is held); the stage
+   sticks to the top of the screen while that passes. Its layers are placed by their middles: its pictures, and each
+   block inside it (the block's own rule, printed with it, gives each its place, z-index and CSS as its first key has
+   them). A LAYER IS CENTRED BY ITS `translate`, which the browser applies before `rotate`, `scale` and `transform`: so a
+   key's CSS can turn or grow a layer and it stays on its middle (centred by `transform`, a turning layer swung off its
+   place). A key's own `translate` is added to the centring (centred() where the CSS is read). view.js moves each layer along its keys as the page scrolls. In the editor nothing is held. */
+.gcb-scene { position: relative; height: calc(var(--gcb-scene-height, 100svh) + var(--gcb-scene-hold, 0svh)); }
+.gcb-scene__stage { position: sticky; top: 0; isolation: isolate; height: var(--gcb-scene-height, 100svh); overflow: clip; }
+.editor-styles-wrapper .gcb-scene { height: var(--gcb-scene-height, 100svh); }
+.gcb-scene__layer { position: absolute; left: 50%; top: 50%; width: 60%; height: auto; max-width: none; margin: 0; translate: -50% -50%; pointer-events: none; }
+.gcb-scene__layer.is-fill { inset: 0; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; translate: none; }
+/* the blocks' holder, and the editor's wrappers round them, make no box of their own: each block is the stage's layer */
+.gcb-scene__inner, .gcb-scene__inner > .block-editor-inner-blocks, .gcb-scene__inner > .block-editor-inner-blocks > .block-editor-block-list__layout { display: contents; }
+.gcb-scene__inner > *, .gcb-scene__inner > .block-editor-inner-blocks > .block-editor-block-list__layout > :not(.block-list-appender) { position: absolute; left: 50%; top: 50%; width: 60%; margin: 0; translate: -50% -50%; }
+.gcb-scene__inner > .block-editor-inner-blocks > .block-editor-block-list__layout > .block-editor-block-list__block { position: absolute !important; }

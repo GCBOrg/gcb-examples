@@ -1,0 +1,78 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "gcb/accordion",
+	"title": "Accordion",
+	"category": "design",
+	"icon": "list-view",
+	"description": "Rows that open and close, each with a title and any blocks inside. FAQs, specs, long lists.",
+	"keywords": [
+		"accordion",
+		"faq",
+		"collapse",
+		"expand",
+		"gcb"
+	],
+	"textdomain": "gcb",
+	"attributes": {},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"style": "file:./style.css",
+	"viewScript": "file:./view.js",
+	"example": {
+		"viewportWidth": 1200,
+		"attributes": {
+			"single": true,
+			"firstOpen": true
+		},
+		"innerBlocks": [
+			{
+				"name": "gcb/accordion-item",
+				"attributes": {
+					"title": "How do we get started?"
+				},
+				"innerBlocks": [
+					{
+						"name": "core/paragraph",
+						"attributes": {
+							"content": "Book a free 20-minute call. We talk through what you need and send a fixed quote within two working days."
+						}
+					}
+				]
+			},
+			{
+				"name": "gcb/accordion-item",
+				"attributes": {
+					"title": "What does it cost each month?"
+				},
+				"innerBlocks": [
+					{
+						"name": "core/paragraph",
+						"attributes": {
+							"content": "Most small businesses pay one fixed monthly fee, agreed up front. No hourly billing and no surprises."
+						}
+					}
+				]
+			},
+			{
+				"name": "gcb/accordion-item",
+				"attributes": {
+					"title": "Can you work with the software we already use?"
+				},
+				"innerBlocks": [
+					{
+						"name": "core/paragraph",
+						"attributes": {
+							"content": "Yes. We work with all the main cloud accounting packages, and can help you move if yours is holding you back."
+						}
+					}
+				]
+			}
+		]
+	}
+}

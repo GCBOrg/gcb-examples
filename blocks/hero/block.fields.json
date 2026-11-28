@@ -1,0 +1,18 @@
+{
+	"controls": [
+		{ "id": "p_words", "type": "group", "label": "Words" },
+		{ "id": "p_button", "type": "group", "label": "Button" },
+		{ "id": "p_photo", "type": "group", "label": "Photo" },
+
+		{ "id": "c_eyebrow", "type": "text", "label": "Eyebrow", "attributeKey": "eyebrow", "default": "New this season", "parentPanelId": "p_words" },
+		{ "id": "c_heading", "type": "text", "label": "Heading", "attributeKey": "heading", "default": "A heading that says what you do", "parentPanelId": "p_words",
+			"validation": { "required": true, "maxLength": 60 } },
+		{ "id": "c_intro", "type": "textarea", "label": "Intro", "attributeKey": "intro", "default": "One or two sentences that back the heading up.", "parentPanelId": "p_words",
+			"validation": { "maxLength": 200 } },
+
+		{ "id": "c_button", "type": "url", "label": "Button", "attributeKey": "button", "parentPanelId": "p_button",
+			"default": { "url": "/contact", "text": "Get in touch", "opensInNewTab": false } },
+
+		{ "id": "c_photo", "type": "image", "label": "Photo", "attributeKey": "photo", "enableFocalPoint": true, "parentPanelId": "p_photo" }
+	]
+}

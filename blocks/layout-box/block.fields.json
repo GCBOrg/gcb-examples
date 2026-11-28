@@ -1,0 +1,252 @@
+{
+	"controls": [
+		{
+			"id": "panel",
+			"type": "group",
+			"label": "Box"
+		},
+		{
+			"id": "ctrl_name",
+			"type": "text",
+			"label": "Name",
+			"attributeKey": "name",
+			"default": "",
+			"helpText": "What a triggers script calls this box: photos is #photos there. Letters, numbers and dashes.",
+			"controlsGroup": "advanced"
+		},
+		{
+			"id": "ctrl_inset",
+			"type": "range",
+			"label": "Inset",
+			"attributeKey": "inset",
+			"default": 0,
+			"min": 0,
+			"max": 64,
+			"step": 4,
+			"helpText": "Space inside the box, in px.",
+			"parentPanelId": "panel"
+		},
+		{
+			"id": "ctrl_valign",
+			"type": "toggle-group",
+			"label": "Line up",
+			"attributeKey": "valign",
+			"default": "",
+			"options": [
+				{
+					"value": "",
+					"label": "Auto"
+				},
+				{
+					"value": "top",
+					"label": "Top"
+				},
+				{
+					"value": "middle",
+					"label": "Middle"
+				},
+				{
+					"value": "bottom",
+					"label": "Bottom"
+				}
+			],
+			"helpText": "Where the box sits in its row when the row is taller than it. Auto: as the Layout has it.",
+			"parentPanelId": "panel"
+		},
+		{
+			"id": "ctrl_align",
+			"type": "toggle-group",
+			"label": "Align",
+			"attributeKey": "align",
+			"default": "",
+			"options": [
+				{
+					"value": "",
+					"label": "Auto"
+				},
+				{
+					"value": "left",
+					"label": "Left"
+				},
+				{
+					"value": "center",
+					"label": "Centre"
+				},
+				{
+					"value": "right",
+					"label": "Right"
+				}
+			],
+			"helpText": "The words in the box.",
+			"parentPanelId": "panel"
+		},
+		{
+			"id": "bg_panel",
+			"type": "group",
+			"label": "Background"
+		},
+		{
+			"id": "ctrl_bg",
+			"type": "background",
+			"label": "Picture, video or colour",
+			"attributeKey": "bg",
+			"attributeType": "object",
+			"default": {
+				"kind": "color",
+				"color": ""
+			},
+			"helpText": "Fills the box behind everything in it: a colour, a picture or a video (always muted). For a gradient, add a scrim layer.",
+			"parentPanelId": "bg_panel",
+			"kinds": [
+				"color",
+				"image",
+				"video"
+			]
+		},
+		{
+			"id": "ctrl_scrims",
+			"type": "repeater",
+			"label": "Scrim",
+			"attributeKey": "scrims",
+			"addButtonLabel": "Add a scrim layer",
+			"collapsedTitle": "fill",
+			"max": 6,
+			"default": [],
+			"fields": [
+				{
+					"attributeKey": "fill",
+					"type": "color",
+					"label": "Colour or gradient",
+					"showGradients": true,
+					"default": "#000000"
+				},
+				{
+					"attributeKey": "strength",
+					"type": "range",
+					"label": "Strength",
+					"default": 40,
+					"min": 5,
+					"max": 100,
+					"step": 5
+				}
+			],
+			"helpText": "Layers of colour or gradient, laid over the background so words on it can be read, or on their own as a gradient background. The first lies lowest, each next one on top. Drag to reorder.",
+			"parentPanelId": "bg_panel"
+		},
+		{
+			"id": "ctrl_bgMasks",
+			"type": "repeater",
+			"label": "Mask the background",
+			"attributeKey": "bgMasks",
+			"addButtonLabel": "Add a shape",
+			"collapsedTitle": "shape",
+			"max": 8,
+			"default": [],
+			"fields": [
+				{
+					"attributeKey": "shape",
+					"type": "select",
+					"label": "Shape",
+					"default": "circle",
+					"options": [
+						{
+							"value": "circle",
+							"label": "Circle"
+						},
+						{
+							"value": "arch",
+							"label": "Arch"
+						},
+						{
+							"value": "blob",
+							"label": "Blob"
+						},
+						{
+							"value": "diamond",
+							"label": "Diamond"
+						},
+						{
+							"value": "hexagon",
+							"label": "Hexagon"
+						},
+						{
+							"value": "star",
+							"label": "Star"
+						},
+						{
+							"value": "words",
+							"label": "Letters"
+						},
+						{
+							"value": "icon",
+							"label": "An icon or a logo of yours"
+						}
+					]
+				},
+				{
+					"attributeKey": "words",
+					"type": "text",
+					"label": "Letters",
+					"default": "",
+					"helpText": "Used when the shape is Letters. A short word, drawn in a heavy plain typeface (a mask cannot use the site's own fonts)."
+				},
+				{
+					"attributeKey": "icon",
+					"type": "icon",
+					"label": "Icon or logo",
+					"helpText": "Used when the shape is an icon or a logo of yours. Pick any icon, or press Upload an SVG. A line icon is filled in, so its outline becomes the shape."
+				}
+			],
+			"helpText": "With a shape here, the background and its scrim show only where the shape is; what is in the box stays whole. More than one: the mask changes shape on a loop, each in turn.",
+			"parentPanelId": "bg_panel"
+		},
+		{
+			"id": "ctrl_min_height",
+			"type": "range",
+			"label": "Minimum height",
+			"attributeKey": "minHeight",
+			"default": 0,
+			"min": 0,
+			"max": 100,
+			"step": 5,
+			"helpText": "In percent of the screen's height. 0: as tall as what is in it. A background alone has no height, so a box with little in it needs one.",
+			"parentPanelId": "bg_panel"
+		},
+		{
+			"id": "motion_panel",
+			"type": "group",
+			"label": "Motion"
+		},
+		{
+			"id": "ctrl_bgMaskSpeed",
+			"type": "range",
+			"label": "Seconds each shape shows",
+			"attributeKey": "bgMaskSpeed",
+			"default": 3,
+			"min": 1,
+			"max": 10,
+			"step": 0.5,
+			"parentPanelId": "motion_panel",
+			"helpText": "Used when the mask has more than one shape."
+		},
+		{
+			"id": "ctrl_bgMaskChange",
+			"type": "select",
+			"label": "The change between shapes",
+			"attributeKey": "bgMaskChange",
+			"default": "pop",
+			"options": [
+				{
+					"value": "pop",
+					"label": "Pop: shrink away, change, grow back"
+				},
+				{
+					"value": "cut",
+					"label": "Cut: simply change"
+				}
+			],
+			"parentPanelId": "motion_panel",
+			"helpText": "Used when the mask has more than one shape."
+		}
+	]
+}

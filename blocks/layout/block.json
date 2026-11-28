@@ -1,0 +1,240 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "gcb/layout",
+	"title": "Layout",
+	"category": "design",
+	"icon": "layout",
+	"description": "Boxes on a grid, arranged by hand: drag each box where it goes and how big it is, and put any blocks inside. Columns without the columns, a bento you fill yourself.",
+	"keywords": [
+		"layout",
+		"grid",
+		"bento",
+		"columns",
+		"boxes"
+	],
+	"textdomain": "gcb",
+	"attributes": {
+		"triggers": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"style": "file:./style.css",
+	"example": {
+		"viewportWidth": 1200,
+		"attributes": {
+			"gap": 24,
+			"layout": {
+				"cols": 3,
+				"phone": 1,
+				"boxes": [
+					{
+						"x": 0,
+						"y": 0,
+						"w": 2,
+						"h": 2
+					},
+					{
+						"x": 2,
+						"y": 0,
+						"w": 1,
+						"h": 1
+					},
+					{
+						"x": 2,
+						"y": 1,
+						"w": 1,
+						"h": 1
+					},
+					{
+						"x": 0,
+						"y": 2,
+						"w": 3,
+						"h": 1
+					}
+				]
+			},
+			"align": "wide"
+		},
+		"innerBlocks": [
+			{
+				"name": "gcb/layout-box",
+				"attributes": {
+					"inset": 32,
+					"style": {
+						"color": {
+							"background": "#eef0f2",
+							"text": "#1f2328"
+						},
+						"border": {
+							"radius": "20px"
+						}
+					}
+				},
+				"innerBlocks": [
+					{
+						"name": "core/image",
+						"attributes": {
+							"url": "content:/plugins/gcb-lite/assets/placeholder.svg",
+							"alt": "Our office"
+						}
+					},
+					{
+						"name": "core/heading",
+						"attributes": {
+							"content": "Advice that fits your business",
+							"level": 2,
+							"style": {
+								"color": {
+									"text": "#1f2328"
+								}
+							}
+						}
+					},
+					{
+						"name": "core/paragraph",
+						"attributes": {
+							"content": "Practical help with the numbers, from people who know your name.",
+							"style": {
+								"color": {
+									"text": "#1f2328"
+								}
+							}
+						}
+					}
+				]
+			},
+			{
+				"name": "gcb/layout-box",
+				"attributes": {
+					"inset": 32,
+					"style": {
+						"color": {
+							"background": "#eef0f2",
+							"text": "#1f2328"
+						},
+						"border": {
+							"radius": "20px"
+						}
+					}
+				},
+				"innerBlocks": [
+					{
+						"name": "core/heading",
+						"attributes": {
+							"content": "Monthly accounts",
+							"level": 3,
+							"style": {
+								"color": {
+									"text": "#1f2328"
+								}
+							}
+						}
+					},
+					{
+						"name": "core/paragraph",
+						"attributes": {
+							"content": "A clear picture of your figures, every month.",
+							"style": {
+								"color": {
+									"text": "#1f2328"
+								}
+							}
+						}
+					}
+				]
+			},
+			{
+				"name": "gcb/layout-box",
+				"attributes": {
+					"inset": 32,
+					"style": {
+						"color": {
+							"background": "#eef0f2",
+							"text": "#1f2328"
+						},
+						"border": {
+							"radius": "20px"
+						}
+					}
+				},
+				"innerBlocks": [
+					{
+						"name": "core/heading",
+						"attributes": {
+							"content": "Year-end",
+							"level": 3,
+							"style": {
+								"color": {
+									"text": "#1f2328"
+								}
+							}
+						}
+					},
+					{
+						"name": "core/paragraph",
+						"attributes": {
+							"content": "Accounts and returns filed well before the deadline.",
+							"style": {
+								"color": {
+									"text": "#1f2328"
+								}
+							}
+						}
+					}
+				]
+			},
+			{
+				"name": "gcb/layout-box",
+				"attributes": {
+					"inset": 32,
+					"align": "center",
+					"style": {
+						"color": {
+							"background": "#1f2328",
+							"text": "#ffffff"
+						},
+						"border": {
+							"radius": "20px"
+						}
+					}
+				},
+				"innerBlocks": [
+					{
+						"name": "core/heading",
+						"attributes": {
+							"content": "Book a free first call",
+							"level": 3,
+							"textAlign": "center",
+							"style": {
+								"color": {
+									"text": "#ffffff"
+								}
+							}
+						}
+					},
+					{
+						"name": "core/paragraph",
+						"attributes": {
+							"content": "We will talk through what you need.",
+							"align": "center",
+							"style": {
+								"color": {
+									"text": "#ffffff"
+								}
+							}
+						}
+					}
+				]
+			}
+		]
+	}
+}

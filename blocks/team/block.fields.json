@@ -1,0 +1,6 @@
+{
+	"controls": [
+		{ "id": "c_heading", "type": "text", "label": "Heading", "attributeKey": "heading", "default": "Meet the team",
+			"validation": { "maxLength": 60 } }
+	]
+}

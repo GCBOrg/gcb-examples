@@ -1,0 +1,48 @@
+{
+	"allowed_blocks": ["gcb/layout-box"],
+	"controls": [
+		{ "id": "panel", "type": "group", "label": "Path" },
+
+		{ "id": "ctrl_path",
+		  "type": "path",
+		  "label": "The line and its nodes",
+		  "attributeKey": "path",
+		  "start": { "points": [[-0.05, 0.5], [0.25, 0.32], [0.5, 0.5], [0.75, 0.68], [1.05, 0.5]], "stops": [ { "at": 0.2, "box": [-0.04, -0.06, 0.2], "side": "above" }, { "at": 0.5, "box": [-0.09, 0.05, 0.2], "side": "below" }, { "at": 0.8, "box": [-0.05, -0.07, 0.2], "side": "above" } ] },
+		  "helpText": "Draw the path to bend the line and place its nodes. Each node's box is one of this block's boxes: fill it on the page.",
+		  "parentPanelId": "panel" },
+
+		{ "id": "ctrl_scroll",
+		  "type": "range",
+		  "label": "How long it holds",
+		  "attributeKey": "scroll",
+		  "default": 3,
+		  "min": 1.5,
+		  "max": 6,
+		  "step": 0.5,
+		  "helpText": "For a line held on the screen: how many screens of scrolling it takes to draw. A line that runs down the page is as tall as its own setting.",
+		  "parentPanelId": "panel" },
+
+		{ "id": "fill_panel", "type": "group", "label": "Fill from posts" },
+
+		{ "id": "ctrl_fill",
+		  "type": "toggle",
+		  "label": "Fill from posts",
+		  "attributeKey": "fill",
+		  "default": false,
+		  "helpText": "On: the boxes you made are the pattern, and the page repeats them once for each post, with the line as long as the list. A Path rider source block in a box gives that post; WordPress's Post Title, Post Date and Post Excerpt blocks in a box show it. The editor keeps showing the pattern.",
+		  "parentPanelId": "fill_panel" },
+
+		{ "id": "ctrl_posts",
+		  "type": "query-loop",
+		  "label": "Which posts",
+		  "attributeKey": "posts",
+		  "attributeType": "object",
+		  "perPage": 12,
+		  "orderby": "date",
+		  "order": "DESC",
+		  "pagination": "none",
+		  "helpText": "Per page is how many posts the path shows. A path has no pages: leave pagination at none.",
+		  "conditionalLogic": { "enabled": true, "rules": [ { "field": "fill", "operator": "==", "value": true } ] },
+		  "parentPanelId": "fill_panel" }
+	]
+}

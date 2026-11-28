@@ -1,0 +1,141 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "gcb/scene",
+	"title": "Scene",
+	"category": "design",
+	"icon": "video-alt2",
+	"description": "A stage held on the screen while the page scrolls, with layers you set at moments along a timeline: where each is, how big, and any CSS (opacity, rotate, blur). Between the moments the page eases from one to the next. For a designer or a developer.",
+	"keywords": [
+		"scene",
+		"timeline",
+		"keyframes",
+		"animation",
+		"scroll",
+		"sticky",
+		"pin"
+	],
+	"textdomain": "gcb",
+	"attributes": {},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"style": "file:./style.css",
+	"viewScript": "file:./view.js",
+	"example": {
+		"viewportWidth": 1200,
+		"attributes": {
+			"hold": 2,
+			"height": 80,
+			"face": "#1f2328",
+			"stage": [
+				{
+					"_id": "s0",
+					"at": 0,
+					"css": "background-color: #1f2328",
+					"plays": 0
+				},
+				{
+					"_id": "s1",
+					"at": 100,
+					"css": "background-color: #34495e",
+					"plays": 0
+				}
+			],
+			"layers": [
+				{
+					"_id": "photo",
+					"image": {
+						"id": 0,
+						"url": "content:/plugins/gcb-lite/assets/placeholder.svg",
+						"alt": "Our team at work"
+					},
+					"fill": false,
+					"keys": [
+						{
+							"at": 0,
+							"across": 72,
+							"down": 50,
+							"width": 36,
+							"css": "opacity: 0.5; rotate: -4deg"
+						},
+						{
+							"at": 60,
+							"across": 70,
+							"down": 50,
+							"width": 42,
+							"css": "opacity: 1; rotate: 0deg"
+						}
+					]
+				},
+				{
+					"_id": "title",
+					"kind": "block",
+					"block": 0,
+					"keys": [
+						{
+							"at": 0,
+							"across": 27,
+							"down": 42,
+							"width": 34,
+							"css": "opacity: 1"
+						},
+						{
+							"at": 100,
+							"down": 36,
+							"css": "opacity: 0.7"
+						}
+					]
+				},
+				{
+					"_id": "words",
+					"kind": "block",
+					"block": 1,
+					"keys": [
+						{
+							"at": 0,
+							"across": 27,
+							"down": 58,
+							"width": 34,
+							"css": "opacity: 0"
+						},
+						{
+							"at": 40,
+							"css": "opacity: 1"
+						}
+					]
+				}
+			],
+			"align": "full"
+		},
+		"innerBlocks": [
+			{
+				"name": "core/heading",
+				"attributes": {
+					"content": "How we work",
+					"level": 2,
+					"style": {
+						"color": {
+							"text": "#ffffff"
+						}
+					}
+				}
+			},
+			{
+				"name": "core/paragraph",
+				"attributes": {
+					"content": "One adviser, one plan, and a call whenever you need it.",
+					"style": {
+						"color": {
+							"text": "#ffffff"
+						}
+					}
+				}
+			}
+		]
+	}
+}

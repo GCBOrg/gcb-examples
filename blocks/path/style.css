@@ -1,0 +1,49 @@
+/* Path: a stage with a line across or down it, a dot at each stop and a box set off from each dot. The places are the
+   path field's (an inline rule from Contract\PathValue::css, wide screens only); what is here is the stage, the look
+   of the line and dots, the phone's list, and how a stop looks before the line has reached it once view.js plays it. */
+.gcb-path { --gcb-path-line: 2px; container: gcb-path / inline-size; }
+.gcb-path__stage { position: relative; }
+.gcb-path__art, .gcb-path__dots { display: none; }
+/* A LIST, WHERE THERE IS NO ROOM FOR THE STAGE (a phone, or a Path put in a narrow column): the boxes one under
+   another down a line of their own, a dot at each, so it is still a path and not loose paragraphs. */
+.gcb-path__boxes, .gcb-path__boxes > .block-editor-inner-blocks > .block-editor-block-list__layout { display: flex; flex-direction: column; gap: 40px; }
+.gcb-path__boxes { position: relative; padding-left: 36px; }
+.gcb-path__boxes::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: var(--gcb-path-line); border-radius: 99px; background: currentColor; opacity: .16; }
+.gcb-path__boxes .gcb-layout__box { position: relative; margin: 0; }
+.gcb-path__boxes .gcb-layout__box::before { content: ""; position: absolute; left: -36px; top: .35em; width: 14px; height: 14px; border-radius: 50%; background: currentColor; }
+
+
+@media (min-width: 782px) { @container gcb-path (min-width: 720px) {
+	.gcb-path__boxes { position: static; padding-left: 0; }
+	.gcb-path__boxes::before, .gcb-path__boxes .gcb-layout__box::before { content: none; }
+	/* the stage: a screen's shape (16 by 9), or `tall` screens down the page */
+	.gcb-path__stage { aspect-ratio: 16 / 9; width: min(100%, 152svh); margin-inline: auto; }
+	.gcb-path.is-tall .gcb-path__stage { aspect-ratio: auto; width: 100%; height: calc(var(--gcb-path-tall) * 100svh); }
+	.gcb-path__art { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+	.gcb-path__art path { fill: none; stroke: currentColor; stroke-width: var(--gcb-path-line); vector-effect: non-scaling-stroke; stroke-linecap: round; }
+	.gcb-path__ghost { opacity: .12; }
+	.gcb-path__dots { display: block; }
+	.gcb-path__dot { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: currentColor; transition: scale .4s cubic-bezier(.2, .7, .2, 1), opacity .4s; }
+	.gcb-path__boxes, .gcb-path__boxes > .block-editor-inner-blocks > .block-editor-block-list__layout { display: block; }
+	/* placed against the stage, in the editor too: its wrappers round the boxes take no place of their own, and the
+	   editor's own rule for a block (position: relative) gives way */
+	.gcb-path .gcb-path__boxes .block-editor-inner-blocks, .gcb-path .gcb-path__boxes .block-editor-block-list__layout { position: static; }
+	.gcb-path .gcb-path__boxes .gcb-layout__box { position: absolute; margin: 0; transition: opacity .5s; }
+	/* the editor writes position: relative on a block's own element (for its handles); a placed box holds them as well */
+	.gcb-path .gcb-path__boxes .block-editor-block-list__block.gcb-layout__box { position: absolute !important; }
+
+	/* PLAYED (view.js adds is-live): a held line stays on the screen while `hold` screens scroll by */
+	.gcb-path.is-live:not(.is-tall) .gcb-path__hold { height: calc(var(--gcb-path-hold) * 100svh); }
+	/* held in the middle of the screen: view.js measures the stage and says how far from the top that is */
+	.gcb-path.is-live:not(.is-tall) .gcb-path__stage { position: sticky; top: var(--gcb-path-top, 0px); }
+	/* a riding box on a tall line is held on the screen by the browser (view.js says where): in the flow, and stuck */
+	.gcb-path.is-live .gcb-path__boxes .gcb-layout__box.is-riding { position: sticky; }
+	/* its holder keeps the riding box's top margin inside itself (it is where the box waits), not passed up to the stage */
+	.gcb-path.is-live .gcb-path__boxes:has(> .is-riding) { display: flow-root; }
+	.gcb-path.is-live .gcb-path__dot[data-status="ahead"] { scale: .3; opacity: .25; }
+	.gcb-path.is-live .gcb-layout__box[data-status="ahead"] { opacity: 0; }
+} }
+/* in a narrow Path on a wide screen the field's own places for the boxes (a rule printed with the block) give way */
+@media (min-width: 782px) { @container gcb-path (max-width: 719.98px) {
+	.gcb-path .gcb-path__boxes .gcb-layout__box { left: auto !important; top: auto !important; width: auto !important; transform: none !important; }
+} }

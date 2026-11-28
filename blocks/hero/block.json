@@ -1,0 +1,16 @@
+{
+	"apiVersion": 3,
+	"name": "gcb/hero",
+	"title": "Hero",
+	"description": "A heading, an intro, a button and a photo. Your client types on the page and drags the photo's focal point.",
+	"category": "design",
+	"icon": "cover-image",
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"style": "file:./style.css"
+}

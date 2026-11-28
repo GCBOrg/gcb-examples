@@ -1,0 +1,5 @@
+.callout { padding: 20px 24px; border-left: 4px solid #3b6fd4; border-radius: 6px; background: #eef3fc; color: #1d1b18; }
+.callout--tip { border-left-color: #2e8b57; background: #edf7f1; }
+.callout--warning { border-left-color: #c9831a; background: #fdf5e6; }
+.callout__heading { margin: 0 0 6px; font-weight: 700; }
+.callout__text { margin: 0; line-height: 1.6; }

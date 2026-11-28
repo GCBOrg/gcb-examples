@@ -1,0 +1,14 @@
+{
+	"apiVersion": 3,
+	"name": "gcb/team-member",
+	"title": "Person",
+	"description": "One person on the Team block: a photo, a name, a role and up to three links.",
+	"category": "design",
+	"icon": "admin-users",
+	"parent": [
+		"gcb/team"
+	],
+	"supports": {
+		"html": false
+	}
+}

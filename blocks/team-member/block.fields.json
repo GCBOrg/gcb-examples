@@ -1,0 +1,15 @@
+{
+	"controls": [
+		{ "id": "c_photo", "type": "image", "label": "Photo", "attributeKey": "photo", "enableFocalPoint": true },
+		{ "id": "c_name", "type": "text", "label": "Name", "attributeKey": "name", "default": "",
+			"validation": { "required": true, "maxLength": 48 } },
+		{ "id": "c_role", "type": "text", "label": "Role", "attributeKey": "role", "default": "",
+			"validation": { "maxLength": 60 } },
+		{ "id": "c_links", "type": "repeater", "label": "Links", "attributeKey": "links",
+			"addButtonLabel": "Add link", "collapsedTitle": "label", "max": 3,
+			"fields": [
+				{ "id": "label", "type": "text", "label": "Label", "attributeKey": "label" },
+				{ "id": "url", "type": "text", "label": "Address", "attributeKey": "url" }
+			] }
+	]
+}

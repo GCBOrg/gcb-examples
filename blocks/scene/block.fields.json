@@ -1,0 +1,128 @@
+{
+	"controls": [
+		{
+			"id": "panel",
+			"type": "group",
+			"label": "Scene"
+		},
+		{
+			"id": "ctrl_layers",
+			"type": "repeater",
+			"label": "Layers",
+			"attributeKey": "layers",
+			"addButtonLabel": "Add a picture layer",
+			"collapsedTitle": "title",
+			"max": 16,
+			"default": [],
+			"followsInnerBlocks": true,
+			"canvas": "scene",
+			"fields": [
+				{
+					"attributeKey": "image",
+					"type": "image",
+					"label": "Picture",
+					"enableFocalPoint": true,
+					"enableShape": false,
+					"enableTile": false,
+					"enableRepeatOptions": false,
+					"enableFixedBackground": false
+				},
+				{
+					"attributeKey": "fill",
+					"type": "toggle",
+					"label": "Fill the stage",
+					"default": false,
+					"helpText": "On: the picture covers the whole stage and is not placed. Its keyframes can still change its CSS."
+				}
+			],
+			"helpText": "What is on the stage, from the back to the front: drag a row to reorder. Each block you add inside the Scene appears here as a layer of its own. Press Open the timeline to set where each layer is, and its CSS, at moments along the scene.",
+			"rowNotes": {
+				"keys": "The layer's keyframes, a list: [{\"at\":0,\"across\":50,\"down\":120,\"width\":30,\"css\":\"opacity: 0\"},{\"at\":60,\"down\":45,\"css\":\"opacity: 1; rotate: 4deg\"}]. `at` is the moment, 0 to 100 of the scene's run. `across` and `down` are where the layer's middle is (0 to 100 of the stage; `down` may run from -100 to 300 to start or end off the stage) and `width` its width (5 to 100); any of the three may be left out of a key. `css` is any CSS declarations: whatever the browser can animate is eased between keys. `plays` (seconds, left out as a rule) makes a key play by itself when the scroll passes its moment instead of being eased to with the scroll. A layer with no keys sits in the middle.",
+				"kind": "\"block\" for a row that is one of the blocks inside the Scene. Left out for a picture row.",
+				"block": "For a block row: which block inside the Scene, counted from 0 in the order they are written. Renumber the rows when the blocks inside are added to, removed or reordered.",
+				"_id": "Any short string, different for each row.",
+				"title": "The editor's own, for the row's name in its list. Leave it out.",
+				"ref": "The editor's own. Leave it out.",
+				"image": "For a picture row: the picture. A block row has none (the editor keeps a note of the block's name here; leave it out)."
+			},
+			"parentPanelId": "panel"
+		},
+		{
+			"id": "ctrl_hold",
+			"type": "range",
+			"label": "How long it runs",
+			"attributeKey": "hold",
+			"default": 2,
+			"min": 0,
+			"max": 6,
+			"step": 0.5,
+			"helpText": "In screens of scrolling. The stage stays on the screen for that long while the timeline plays, then scrolls away. 0: it is not held, and the timeline plays as the stage crosses the screen.",
+			"parentPanelId": "panel"
+		},
+		{
+			"id": "ctrl_height",
+			"type": "range",
+			"label": "Height",
+			"attributeKey": "height",
+			"default": 100,
+			"min": 30,
+			"max": 100,
+			"step": 5,
+			"helpText": "As a share of the screen's height.",
+			"parentPanelId": "panel"
+		},
+		{
+			"id": "ctrl_face",
+			"type": "color",
+			"label": "Colour behind the layers",
+			"attributeKey": "face",
+			"default": "#000000",
+			"parentPanelId": "panel"
+		},
+		{
+			"id": "ctrl_stage",
+			"type": "repeater",
+			"label": "The stage's own keyframes",
+			"attributeKey": "stage",
+			"addButtonLabel": "Add a keyframe",
+			"collapsedTitle": "at",
+			"max": 24,
+			"default": [],
+			"fields": [
+				{
+					"attributeKey": "at",
+					"type": "range",
+					"label": "Moment",
+					"default": 0,
+					"min": 0,
+					"max": 100,
+					"step": 1
+				},
+				{
+					"attributeKey": "css",
+					"type": "text",
+					"label": "CSS at this moment",
+					"default": ""
+				},
+				{
+					"attributeKey": "plays",
+					"type": "range",
+					"label": "Plays by itself (seconds)",
+					"default": 0,
+					"min": 0,
+					"max": 5,
+					"step": 0.1,
+					"helpText": "0: eased to with the scroll. More: nothing changes on the way here; when the scroll passes this moment the stage changes over this many seconds, and back again when the scroll goes back past it."
+				}
+			],
+			"helpText": "CSS for the stage itself at moments along the scene, eased between them: background-color: #ff7a00 at 0 and background-color: #10164f at 50 turns the stage from orange to navy. The timeline has these as its first track. A colour eases; one gradient does not ease into another.",
+			"rowNotes": {
+				"at": "The moment, 0 to 100 of the scene's run.",
+				"css": "Any CSS declarations for the stage: \"background-color: #10164f\".",
+				"plays": "Seconds, 0 to 5. Left out or 0: eased to with the scroll. More: the key plays by itself when the scroll passes its moment (see the guide).",
+				"_id": "Any short string, different for each row."
+			},
+			"parentPanelId": "panel"
+		}
+	]
+}

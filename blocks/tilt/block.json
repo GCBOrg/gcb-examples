@@ -1,0 +1,103 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "gcb/tilt",
+	"title": "Tilt",
+	"category": "design",
+	"icon": "image-rotate",
+	"description": "Layers at different depths that lean toward the pointer in 3D: a card with layers on it at different depths that slide against each other as it turns: a product card with its name, a photo and a badge standing off it. Its layers are one list: pictures, and each block you put inside it. Flat on a phone.",
+	"keywords": [
+		"tilt",
+		"3d",
+		"card",
+		"layers",
+		"depth",
+		"hover",
+		"product"
+	],
+	"textdomain": "gcb",
+	"attributes": {},
+	"supports": {
+		"html": false,
+		"align": [
+			"left",
+			"center",
+			"right"
+		],
+		"color": {
+			"background": true,
+			"text": true,
+			"gradients": true
+		},
+		"__experimentalBorder": {
+			"radius": true,
+			"__experimentalDefaultControls": {
+				"radius": true
+			}
+		}
+	},
+	"style": "file:./style.css",
+	"example": {
+		"viewportWidth": 1200,
+		"attributes": {
+			"shape": "4/5",
+			"width": 380,
+			"lean": 14,
+			"style": {
+				"color": {
+					"background": "#eef0f2"
+				},
+				"border": {
+					"radius": "16px"
+				}
+			},
+			"stack": [
+				{
+					"_id": "photo",
+					"image": {
+						"id": 0,
+						"url": "content:/plugins/gcb-lite/assets/placeholder.svg",
+						"alt": "Our office"
+					},
+					"across": 50,
+					"down": 40,
+					"width": 84,
+					"depth": 2
+				},
+				{
+					"_id": "name",
+					"kind": "block",
+					"block": 0,
+					"across": 50,
+					"down": 80,
+					"width": 84,
+					"depth": 6
+				},
+				{
+					"_id": "badge",
+					"kind": "block",
+					"block": 1,
+					"across": 76,
+					"down": 12,
+					"width": 36,
+					"depth": 9
+				}
+			]
+		},
+		"innerBlocks": [
+			{
+				"name": "core/heading",
+				"attributes": {
+					"content": "Annual accounts",
+					"level": 3
+				}
+			},
+			{
+				"name": "core/paragraph",
+				"attributes": {
+					"content": "Fixed fee"
+				}
+			}
+		]
+	}
+}

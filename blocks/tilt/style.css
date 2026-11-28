@@ -1,0 +1,18 @@
+/* Tilt: one element, the thing that leans, with layers placed on it by their middles: its picture layers, and each
+   block inside it (the block's own rule, printed with it, gives each its left, top, width, z-index and --gcb-depth). A
+   layer stands off it by its depth; flat, that changes nothing to look at, and when the triggers player leans it
+   (tilt #id) the nearer layers slide against the further ones. Its colour and round corners are the block's Styles. */
+.gcb-tilt { position: relative; box-sizing: border-box; width: min(100%, var(--gcb-tilt-width, 380px), calc(88svh * var(--gcb-tilt-wide, 0.8))); aspect-ratio: var(--gcb-tilt-shape, 4/5); margin-inline: auto; transform-style: preserve-3d; }
+.gcb-tilt.alignleft { margin-inline: 0 auto; float: none; }
+.gcb-tilt.alignright { margin-inline: auto 0; float: none; }
+/* FILL ITS CONTAINER: as wide as the block it is in, and as tall when that block is a column with a height (a Box);
+   in a block with no height of its own it keeps a floor, so it is never nothing */
+.gcb-tilt.is-fill { width: 100%; max-width: none; aspect-ratio: auto; min-height: 240px; flex: 1 1 auto; align-self: stretch; }
+/* the blocks' holder, and the editor's wrappers round them, make no box of their own (display: contents): each
+   block is the Tilt's own layer, placed against it, in its 3D, and stacked among the picture layers */
+.gcb-tilt__inner, .gcb-tilt__inner > .block-editor-inner-blocks, .gcb-tilt__inner > .block-editor-inner-blocks > .block-editor-block-list__layout { display: contents; }
+/* a layer: placed by its middle, standing off by its depth. A block with no row yet sits in the middle. */
+.gcb-tilt__layer, .gcb-tilt__inner > *, .gcb-tilt__inner > .block-editor-inner-blocks > .block-editor-block-list__layout > :not(.block-list-appender) { position: absolute; left: 50%; top: 50%; width: 60%; margin: 0; translate: -50% -50%; transform: translateZ(calc(var(--gcb-depth, 0) * var(--gcb-tilt-step, 14px))); }
+.gcb-tilt__layer { height: auto; max-width: none; }
+/* the editor writes position: relative on a block's own element (for its handles); a placed layer holds them as well */
+.gcb-tilt__inner > .block-editor-inner-blocks > .block-editor-block-list__layout > .block-editor-block-list__block { position: absolute !important; }

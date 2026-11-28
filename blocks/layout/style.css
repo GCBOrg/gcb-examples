@@ -1,0 +1,51 @@
+/* Layout — boxes on a grid (blocks/layout). The drawn columns and gap; a stored arrangement's own style places each
+   box and sets the columns (Contract\Fields::layout_css). On phones the boxes stack unless the arrangement says. */
+.gcb-layout {
+	display: grid;
+	grid-template-columns: repeat(var(--gcb-layout-cols, 3), minmax(0, 1fr));
+	gap: var(--gcb-layout-gap, 24px);
+	align-items: stretch;
+}
+.gcb-layout > * { min-width: 0; }
+.gcb-layout__box { display: flex; flex-direction: column; gap: 1em; min-width: 0; }
+.gcb-layout__box > * { margin-block: 0; }
+/* in the editor a box's blocks are two wrappers down (WordPress's own, flattened by display:contents), so the rule
+   above misses them and each kept the theme's margins on top of the box's gap: the same box, spaced as on the page */
+.gcb-layout__box > .block-editor-inner-blocks > .block-editor-block-list__layout > :not(.block-list-appender) { margin-block: 0; }
+@media (max-width: 781px) {
+	.gcb-layout { grid-template-columns: minmax(0, 1fr); }
+}
+/* A box's own Line up and Align (blocks/layout-box): where it sits in its row, and its words */
+.gcb-layout__box[data-valign="top"] { align-self: start; }
+.gcb-layout__box[data-valign="middle"] { align-self: center; }
+.gcb-layout__box[data-valign="bottom"] { align-self: end; }
+.gcb-layout__box[data-align="left"] { text-align: left; }
+.gcb-layout__box[data-align="center"] { text-align: center; }
+.gcb-layout__box[data-align="right"] { text-align: right; }
+
+
+.gcb-layout__box[style*="radius"] { overflow: clip; }
+/* PULSE (triggers: pulse #box when …): a flash as it fires */
+.gcb-pulse { animation: gcb-pulse .7s ease-out; }
+@keyframes gcb-pulse { 30% { filter: brightness(1.6); } }
+/* A BOX THAT IS NOT STRETCHED TO ITS ROW — one held by a trigger (hold, gather), or lined up in its row (Line up: top,
+   middle, bottom) — is as tall as what is in it. So a picture in it keeps its own shape, and is not squeezed by the
+   rule that fills a placed box with its picture (Contract\Fields::layout_css) */
+.gcb-layout.gcb-layout > .gcb-layout__box:is([data-gcb-held], [data-valign]) > :first-child:is(img, picture, video, figure) { flex: none !important; min-height: 0; aspect-ratio: var(--gcb-ratio, auto) !important; }
+.gcb-layout.gcb-layout > .gcb-layout__box:is([data-gcb-held], [data-valign]) > :first-child > :is(img, picture, video):only-child { height: auto; }
+/* GATHERED BOXES (triggers: gather .pic). The first one's place holds them all: its own blocks are the first slide, and
+   each box gathered into it lies over them, one shown at a time. A stand-in keeps each one's cell, unseen. */
+.gcb-layout__stand { visibility: hidden; pointer-events: none; min-height: 0; }
+.gcb-layout__box[data-gcb-gathered] { position: relative; z-index: 1; }
+.gcb-layout__box[data-gcb-gathered] > * { transition: opacity .5s; }
+.gcb-layout__box[data-gcb-gathered]:not([data-active]) > :not(.gcb-layout__box) { opacity: 0; }
+.gcb-layout__box[data-gcb-gathered] > .gcb-layout__box { position: absolute; inset: 0; height: 100%; align-self: stretch; margin: 0; opacity: 0; }
+.gcb-layout__box[data-gcb-gathered] > .gcb-layout__box[data-active] { opacity: 1; }
+.gcb-layout__box[data-gcb-gathered] > .gcb-layout__box > :first-child:is(img, picture, video, figure) { flex: 1 1 0; min-height: 0; margin: 0; }
+.gcb-layout__box[data-gcb-gathered] > .gcb-layout__box > :first-child:is(figure, picture) > :is(img, video),
+.gcb-layout__box[data-gcb-gathered] > .gcb-layout__box > :first-child:is(img, video) { width: 100%; height: 100%; object-fit: cover; }
+/* WHAT IS HELD FITS THE SCREEN: a held picture is never taller than most of the screen, whatever its own shape, so it
+   can sit in the middle with its words level beside it on a short screen too (it is cropped to fit, not squeezed) */
+.gcb-layout.gcb-layout > .gcb-layout__box[data-gcb-held] > :first-child:is(figure, picture) { max-height: 80vh; }
+.gcb-layout.gcb-layout > .gcb-layout__box[data-gcb-held] > :first-child:is(img, video),
+.gcb-layout.gcb-layout > .gcb-layout__box[data-gcb-held] > :first-child:is(figure, picture) > :is(img, video) { max-height: 80vh; width: 100%; object-fit: cover; }

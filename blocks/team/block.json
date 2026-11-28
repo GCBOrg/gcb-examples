@@ -1,0 +1,16 @@
+{
+	"apiVersion": 3,
+	"name": "gcb/team",
+	"title": "Team",
+	"description": "A grid of people. Each person is a card your client fills in on the page.",
+	"category": "design",
+	"icon": "groups",
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"style": "file:./style.css"
+}

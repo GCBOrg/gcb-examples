@@ -1,0 +1,23 @@
+{
+	"controls": [
+		{ "id": "c_heading", "type": "text", "label": "Heading", "attributeKey": "heading", "default": "Find a store",
+			"validation": { "required": true, "maxLength": 60 } },
+		{ "id": "c_intro", "type": "textarea", "label": "Intro", "attributeKey": "intro",
+			"default": "Search by suburb or postcode.", "validation": { "maxLength": 160 } },
+		{ "id": "c_stores", "type": "repeater", "label": "Stores", "attributeKey": "stores",
+			"addButtonLabel": "Add store", "collapsedTitle": "name", "min": 1, "max": 60,
+			"fields": [
+				{ "id": "name", "type": "text", "label": "Name", "attributeKey": "name", "validation": { "required": true } },
+				{ "id": "address", "type": "text", "label": "Street address", "attributeKey": "address" },
+				{ "id": "suburb", "type": "text", "label": "Suburb", "attributeKey": "suburb" },
+				{ "id": "postcode", "type": "text", "label": "Postcode", "attributeKey": "postcode" },
+				{ "id": "phone", "type": "text", "label": "Phone", "attributeKey": "phone" },
+				{ "id": "hours", "type": "text", "label": "Opening hours", "attributeKey": "hours" }
+			],
+			"default": [
+				{ "_id": "s1", "name": "Surry Hills", "address": "12 Crown Street", "suburb": "Surry Hills", "postcode": "2010", "phone": "02 5550 0101", "hours": "Open till 6" },
+				{ "_id": "s2", "name": "Paddington", "address": "88 Oxford Street", "suburb": "Paddington", "postcode": "2021", "phone": "02 5550 0102", "hours": "Open till 6" },
+				{ "_id": "s3", "name": "Glebe", "address": "5 Glebe Point Road", "suburb": "Glebe", "postcode": "2037", "phone": "02 5550 0103", "hours": "Open till 5" }
+			] }
+	]
+}

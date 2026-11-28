@@ -1,0 +1,40 @@
+/* MASK AND SCRIM: two small blocks that are added inside the block they act on and take no room in it. Each prints an
+   empty marker; these rules reach the block that holds the marker with :has(). On the page that is the marker's
+   parent. In the editor a block's children sit two wrappers down inside it (.block-editor-inner-blocks >
+   .block-editor-block-list__layout), so the holder is named that way too, and the wrapper itself is left alone. */
+
+/* THE MASK: its marker's rule (blocks/mask/render.php) gives the holder --gcb-mask; here it becomes the mask.
+   The -webkit- form is Safari's. */
+/* never the page itself: a Mask or a Scrim left at the top level of a page has the page's content for its holder, and
+   does nothing there */
+:has(> .gcb-mask):not(.block-editor-inner-blocks > .block-editor-block-list__layout, .wp-block-post-content, .entry-content, .is-root-container, body),
+:has(> .block-editor-inner-blocks > .block-editor-block-list__layout > .gcb-mask) {
+	-webkit-mask: var(--gcb-mask) center / var(--gcb-mask-size, contain) no-repeat;
+	mask: var(--gcb-mask) center / var(--gcb-mask-size, contain) no-repeat;
+}
+.gcb-mask { display: none; }
+/* in the editor it must be there to be chosen (in the list view): no size, no room */
+.block-editor-block-list__block.gcb-mask { display: block; position: absolute !important; width: 0; height: 0; margin: 0 !important; overflow: hidden; }
+
+/* THE SCRIM: pinned to its holder's corners. The holder is made the box it is pinned to, unless it is placed some
+   other way already (:where keeps this the weakest rule there is). */
+:where(:has(> .gcb-scrim), :has(> .block-editor-inner-blocks > .block-editor-block-list__layout > .gcb-scrim)) { position: relative; }
+.gcb-scrim { position: absolute; inset: 0; margin: 0 !important; pointer-events: none; border-radius: inherit; }
+:is(.wp-block-post-content, .entry-content, .is-root-container, body) > .gcb-scrim { display: none; }
+.block-editor-block-list__block.gcb-scrim { position: absolute !important; }
+/* in the editor the wrappers between the holder and the scrim take no place, so the scrim is pinned to the holder */
+:has(> .block-editor-inner-blocks > .block-editor-block-list__layout > .gcb-scrim) > .block-editor-inner-blocks,
+:has(> .block-editor-inner-blocks > .block-editor-block-list__layout > .gcb-scrim) > .block-editor-inner-blocks > .block-editor-block-list__layout { position: static; }
+/* what comes after a scrim is on top of it; what comes before is under it. Later scrims lie on earlier ones. */
+:where(.gcb-scrim ~ :not(.gcb-scrim, .gcb-mask)) { position: relative; }
+
+/* A BOX'S OWN BACKGROUND (blocks/layout-box/render.php): a layer printed first in the box, pinned to its corners,
+   behind what is in the box. The box is made the thing it is pinned to (unless it is placed some other way already),
+   and what comes after the layer is on top of it. */
+:where(:has(> .gcb-layout__bg)) { position: relative; }
+.gcb-layout__bg { overflow: hidden; pointer-events: none; border-radius: inherit; isolation: isolate; }
+:where(.gcb-layout__bg ~ *) { position: relative; }
+/* the layer's optional mask shapes the layer alone */
+.gcb-layout__bg.is-masked { -webkit-mask: var(--gcb-mask) center / var(--gcb-mask-size, contain) no-repeat; mask: var(--gcb-mask) center / var(--gcb-mask-size, contain) no-repeat; }
+/* a film's pause button can still be pressed */
+.gcb-layout__bg [data-gcb-media-control] { pointer-events: auto; }

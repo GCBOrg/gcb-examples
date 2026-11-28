@@ -1,0 +1,10 @@
+{
+	"apiVersion": 3,
+	"name": "gcb/store-locator",
+	"title": "Store locator",
+	"description": "A list of stores your client keeps up to date, with a search box that filters by suburb or postcode.",
+	"category": "widgets",
+	"icon": "location",
+	"style": "file:./style.css",
+	"viewScript": "file:./view.js"
+}

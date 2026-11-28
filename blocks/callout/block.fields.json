@@ -1,0 +1,14 @@
+{
+	"controls": [
+		{ "id": "c_heading", "type": "text", "label": "Heading", "attributeKey": "heading", "default": "Good to know",
+			"validation": { "required": true, "maxLength": 60 } },
+		{ "id": "c_text", "type": "textarea", "label": "Text", "attributeKey": "text", "default": "Say the one thing your reader shouldn't miss.",
+			"validation": { "maxLength": 240 } },
+		{ "id": "c_tone", "type": "select", "label": "Tone", "attributeKey": "tone", "default": "note",
+			"options": [
+				{ "value": "note", "label": "Note" },
+				{ "value": "tip", "label": "Tip" },
+				{ "value": "warning", "label": "Warning" }
+			] }
+	]
+}

@@ -1,0 +1,97 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "gcb/tabs",
+	"title": "Tabs",
+	"category": "design",
+	"icon": "index-card",
+	"description": "A strip of tabs, each opening a panel you fill with any blocks. Stacks on a phone.",
+	"keywords": [
+		"tabs",
+		"tabbed",
+		"panels",
+		"gcb"
+	],
+	"textdomain": "gcb",
+	"attributes": {},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"style": "file:./style.css",
+	"viewScript": "file:./view.js",
+	"example": {
+		"viewportWidth": 1200,
+		"attributes": {
+			"phone": "stack"
+		},
+		"innerBlocks": [
+			{
+				"name": "gcb/tab",
+				"attributes": {
+					"title": "Bookkeeping"
+				},
+				"innerBlocks": [
+					{
+						"name": "core/heading",
+						"attributes": {
+							"content": "Books kept up to date",
+							"level": 3
+						}
+					},
+					{
+						"name": "core/paragraph",
+						"attributes": {
+							"content": "We record every sale, bill and bank payment each week, so your numbers are ready whenever you need them."
+						}
+					}
+				]
+			},
+			{
+				"name": "gcb/tab",
+				"attributes": {
+					"title": "Payroll"
+				},
+				"innerBlocks": [
+					{
+						"name": "core/heading",
+						"attributes": {
+							"content": "Your team paid right, on time",
+							"level": 3
+						}
+					},
+					{
+						"name": "core/paragraph",
+						"attributes": {
+							"content": "Payslips, deductions and year-end reports, done every pay day without you lifting a finger."
+						}
+					}
+				]
+			},
+			{
+				"name": "gcb/tab",
+				"attributes": {
+					"title": "Tax returns"
+				},
+				"innerBlocks": [
+					{
+						"name": "core/heading",
+						"attributes": {
+							"content": "Deadlines met, nothing missed",
+							"level": 3
+						}
+					},
+					{
+						"name": "core/paragraph",
+						"attributes": {
+							"content": "We prepare and file your returns, remind you what is due, and explain what you owe well ahead of time."
+						}
+					}
+				]
+			}
+		]
+	}
+}
