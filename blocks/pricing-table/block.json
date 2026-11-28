@@ -1,0 +1,16 @@
+{
+	"apiVersion": 3,
+	"name": "gcb/pricing-table",
+	"title": "Pricing table",
+	"description": "Up to four plans side by side. Each plan is a card your client fills in on the page.",
+	"category": "design",
+	"icon": "money-alt",
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"style": "file:./style.css"
+}

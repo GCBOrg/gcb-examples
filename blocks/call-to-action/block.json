@@ -1,0 +1,16 @@
+{
+	"apiVersion": 3,
+	"name": "gcb/call-to-action",
+	"title": "Call to action",
+	"description": "A heading, a line of text and one or two buttons in a band of colour. Your client types the words on the page and picks the tone.",
+	"category": "design",
+	"icon": "megaphone",
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"style": "file:./style.css"
+}

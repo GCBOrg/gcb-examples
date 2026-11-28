@@ -70,10 +70,16 @@ The full walkthrough: [Build a custom Gutenberg block in three files](https://gu
 
 | Block | Folders | What it shows |
 |---|---|---|
-| Callout | `callout` | The three files, typing on the page, a required field |
+| [Callout](https://gutenbergcontrolblocks.com/examples/callout/) | `callout` | The three files, typing on the page, a required field |
 | [Hero](https://gutenbergcontrolblocks.com/examples/hero/) | `hero` | Text, a link and an image with a focal point |
 | [Team](https://gutenbergcontrolblocks.com/examples/team/) | `team`, `team-member` | A parent block with a limited list of child blocks |
 | [Store locator](https://gutenbergcontrolblocks.com/examples/store-locator/) | `store-locator` | A repeater field and a small front-end script |
+| [Testimonial](https://gutenbergcontrolblocks.com/examples/testimonial/) | `testimonial` | A quote typed on the page and an optional image |
+| [Call to action](https://gutenbergcontrolblocks.com/examples/call-to-action/) | `call-to-action` | Two link fields and a tone picked from a toggle group |
+| [Pricing table](https://gutenbergcontrolblocks.com/examples/pricing-table/) | `pricing-table`, `pricing-plan` | Child blocks limited to four, a toggle and a field shown by a condition |
+| [FAQ](https://gutenbergcontrolblocks.com/examples/faq/) | `faq` | A repeater field in native `<details>`, with FAQPage structured data |
+| [Logo strip](https://gutenbergcontrolblocks.com/examples/logo-strip/) | `logo-strip` | A repeater of images that are never cropped, each with a scale |
+| [Post grid](https://gutenbergcontrolblocks.com/examples/post-grid/) | `post-grid` | A query in the template, set by number, taxonomy and range fields |
 | [Carousel](https://gutenbergcontrolblocks.com/examples/carousel/) | `carousel`, `slide` | Slides your client fills with any blocks |
 | [Tabs](https://gutenbergcontrolblocks.com/examples/tabs/) | `tabs`, `tab` | Panels of any blocks behind a tab strip |
 | [Accordion](https://gutenbergcontrolblocks.com/examples/accordion/) | `accordion`, `accordion-item` | Rows that open and close |

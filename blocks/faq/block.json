@@ -1,0 +1,12 @@
+{
+	"apiVersion": 3,
+	"name": "gcb/faq",
+	"title": "FAQ",
+	"description": "Questions and answers your client adds. Each one opens and closes, and search engines get the list as structured data.",
+	"category": "design",
+	"icon": "editor-help",
+	"supports": {
+		"html": false
+	},
+	"style": "file:./style.css"
+}

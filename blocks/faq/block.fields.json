@@ -1,0 +1,17 @@
+{
+	"controls": [
+		{ "id": "c_heading", "type": "text", "label": "Heading", "attributeKey": "heading", "default": "Frequently asked questions",
+			"validation": { "maxLength": 60 } },
+		{ "id": "c_items", "type": "repeater", "label": "Questions", "attributeKey": "items",
+			"addButtonLabel": "Add question", "collapsedTitle": "question", "min": 1, "max": 30,
+			"fields": [
+				{ "id": "question", "type": "text", "label": "Question", "attributeKey": "question", "validation": { "required": true } },
+				{ "id": "answer", "type": "textarea", "label": "Answer", "attributeKey": "answer" }
+			],
+			"default": [
+				{ "_id": "q1", "question": "How long does delivery take?", "answer": "Most orders arrive in three to five working days." },
+				{ "_id": "q2", "question": "Can I return an order?", "answer": "Yes. Send it back within 30 days for a full refund." },
+				{ "_id": "q3", "question": "How do I get in touch?", "answer": "Email us or call during business hours. We reply within one working day." }
+			] }
+	]
+}

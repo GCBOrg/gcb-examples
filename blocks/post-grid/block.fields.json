@@ -1,0 +1,11 @@
+{
+	"controls": [
+		{ "id": "c_heading", "type": "text", "label": "Heading", "attributeKey": "heading", "default": "Latest posts",
+			"validation": { "maxLength": 60 } },
+		{ "id": "c_count", "type": "number", "label": "How many posts", "attributeKey": "count", "default": 3, "min": 1, "max": 12,
+			"validation": { "min": 1, "max": 12 } },
+		{ "id": "c_category", "type": "taxonomy", "label": "Category", "attributeKey": "category", "taxonomy": "category", "multiple": false,
+			"helpText": "Leave empty to show posts from every category." },
+		{ "id": "c_columns", "type": "range", "label": "Columns", "attributeKey": "columns", "default": 3, "min": 2, "max": 4 }
+	]
+}

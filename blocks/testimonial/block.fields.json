@@ -1,0 +1,17 @@
+{
+	"controls": [
+		{ "id": "p_words", "type": "group", "label": "Words" },
+		{ "id": "p_photo", "type": "group", "label": "Photo" },
+
+		{ "id": "c_quote", "type": "textarea", "label": "Quote", "attributeKey": "quote", "parentPanelId": "p_words",
+			"default": "They listened, worked out what we needed and delivered it on time. We would work with them again.",
+			"validation": { "required": true, "maxLength": 400 } },
+		{ "id": "c_name", "type": "text", "label": "Name", "attributeKey": "name", "default": "Customer name", "parentPanelId": "p_words",
+			"validation": { "required": true, "maxLength": 60 } },
+		{ "id": "c_role", "type": "text", "label": "Role", "attributeKey": "role", "default": "Role, company", "parentPanelId": "p_words",
+			"validation": { "maxLength": 80 } },
+
+		{ "id": "c_photo", "type": "image", "label": "Photo", "attributeKey": "photo", "parentPanelId": "p_photo",
+			"enableFocalPoint": true, "enableSizeOptions": false, "enableRepeatOptions": false, "enableFixedBackground": false, "enableZoom": false }
+	]
+}

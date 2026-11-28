@@ -1,0 +1,11 @@
+.call-to-action { padding: clamp(36px, 6vw, 72px) clamp(24px, 5vw, 64px); border-radius: 14px; text-align: center; background: #1d1b18; color: #fff; }
+.call-to-action--light { background: #f3efe8; color: #1d1b18; }
+.call-to-action--accent { background: #2f55c9; color: #fff; }
+.call-to-action__heading { margin: 0 auto 12px; max-width: 22ch; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.1; color: inherit; }
+.call-to-action__text { margin: 0 auto 28px; max-width: 48ch; font-size: 18px; line-height: 1.6; opacity: .85; }
+.call-to-action__buttons { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.call-to-action__button { padding: 14px 28px; border: 1px solid #fff; border-radius: 999px; background: #fff; color: #1d1b18; text-decoration: none; }
+.call-to-action__button--second { background: transparent; color: inherit; border-color: currentColor; }
+.call-to-action--light .call-to-action__button { border-color: #1d1b18; background: #1d1b18; color: #fff; }
+.call-to-action--light .call-to-action__button--second { background: transparent; color: inherit; }
+.call-to-action__button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

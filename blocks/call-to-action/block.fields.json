@@ -1,0 +1,25 @@
+{
+	"controls": [
+		{ "id": "p_words", "type": "group", "label": "Words" },
+		{ "id": "p_buttons", "type": "group", "label": "Buttons" },
+		{ "id": "p_look", "type": "group", "label": "Look" },
+
+		{ "id": "c_heading", "type": "text", "label": "Heading", "attributeKey": "heading", "default": "Ready to get started?", "parentPanelId": "p_words",
+			"validation": { "required": true, "maxLength": 80 } },
+		{ "id": "c_text", "type": "textarea", "label": "Text", "attributeKey": "text", "default": "Tell us what you need and we will reply within one working day.", "parentPanelId": "p_words",
+			"validation": { "maxLength": 200 } },
+
+		{ "id": "c_button", "type": "url", "label": "Button", "attributeKey": "button", "parentPanelId": "p_buttons",
+			"default": { "url": "/contact", "text": "Get in touch", "opensInNewTab": false } },
+		{ "id": "c_second", "type": "url", "label": "Second button", "attributeKey": "secondButton", "parentPanelId": "p_buttons",
+			"helpText": "Leave its label empty for one button.",
+			"default": { "url": "", "text": "", "opensInNewTab": false } },
+
+		{ "id": "c_tone", "type": "toggle-group", "label": "Tone", "attributeKey": "tone", "default": "dark", "parentPanelId": "p_look",
+			"options": [
+				{ "value": "dark", "label": "Dark" },
+				{ "value": "light", "label": "Light" },
+				{ "value": "accent", "label": "Accent" }
+			] }
+	]
+}

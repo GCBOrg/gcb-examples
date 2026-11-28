@@ -1,0 +1,16 @@
+{
+	"apiVersion": 3,
+	"name": "gcb/post-grid",
+	"title": "Post grid",
+	"description": "Cards for your latest posts. Your client chooses how many, from which category and in how many columns.",
+	"category": "widgets",
+	"icon": "grid-view",
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"style": "file:./style.css"
+}

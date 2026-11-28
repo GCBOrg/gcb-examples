@@ -1,0 +1,12 @@
+{
+	"apiVersion": 3,
+	"name": "gcb/testimonial",
+	"title": "Testimonial",
+	"description": "A quote with the person's name and role, and a photo if you have one. Your client types the words on the page.",
+	"category": "design",
+	"icon": "format-quote",
+	"supports": {
+		"html": false
+	},
+	"style": "file:./style.css"
+}

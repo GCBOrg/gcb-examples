@@ -1,0 +1,14 @@
+{
+	"apiVersion": 3,
+	"name": "gcb/pricing-plan",
+	"title": "Plan",
+	"description": "One plan on the Pricing table block: a name, a price, a list of features and a button.",
+	"category": "design",
+	"icon": "tag",
+	"parent": [
+		"gcb/pricing-table"
+	],
+	"supports": {
+		"html": false
+	}
+}

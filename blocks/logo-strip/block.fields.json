@@ -1,0 +1,12 @@
+{
+	"controls": [
+		{ "id": "c_heading", "type": "text", "label": "Heading", "attributeKey": "heading", "default": "Trusted by",
+			"validation": { "maxLength": 60 } },
+		{ "id": "c_logos", "type": "repeater", "label": "Logos", "attributeKey": "logos",
+			"addButtonLabel": "Add logo", "max": 12,
+			"fields": [
+				{ "id": "logo", "type": "image", "label": "Logo", "attributeKey": "logo", "contained": "logos" },
+				{ "id": "link", "type": "text", "label": "Link (optional)", "attributeKey": "link", "placeholder": "https://" }
+			] }
+	]
+}

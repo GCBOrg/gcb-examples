@@ -1,0 +1,9 @@
+.testimonial-block { margin: 0 auto; max-width: 720px; padding: clamp(28px, 5vw, 48px); border-radius: 14px; background: #f3efe8; color: #1d1b18; }
+.testimonial-block__quote { margin: 0; padding: 0; border: 0; }
+.testimonial-block__quote::before { content: "\201C"; display: block; height: 32px; font-size: 64px; line-height: 1; opacity: .3; }
+.testimonial-block__quote p { margin: 0; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.45; }
+.testimonial-block__by { display: flex; align-items: center; gap: 14px; margin-top: 28px; }
+.testimonial-block__photo { flex: none; width: 56px; height: 56px; max-width: none; border-radius: 50%; object-fit: cover; background: #e3ddd2; }
+.testimonial-block__who { display: flex; flex-direction: column; gap: 2px; }
+.testimonial-block__name { font-weight: 700; }
+.testimonial-block__role { opacity: .7; }

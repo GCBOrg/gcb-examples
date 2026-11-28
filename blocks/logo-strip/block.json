@@ -1,0 +1,16 @@
+{
+	"apiVersion": 3,
+	"name": "gcb/logo-strip",
+	"title": "Logo strip",
+	"description": "A row of logos your client adds from the media library, with a heading if you want one.",
+	"category": "design",
+	"icon": "images-alt2",
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"style": "file:./style.css"
+}

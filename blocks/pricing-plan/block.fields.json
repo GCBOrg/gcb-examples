@@ -1,0 +1,32 @@
+{
+	"controls": [
+		{ "id": "p_words", "type": "group", "label": "Words" },
+		{ "id": "p_button", "type": "group", "label": "Button" },
+		{ "id": "p_featured", "type": "group", "label": "Featured" },
+
+		{ "id": "c_name", "type": "text", "label": "Name", "attributeKey": "name", "default": "Plan name", "parentPanelId": "p_words",
+			"validation": { "required": true, "maxLength": 40 } },
+		{ "id": "c_price", "type": "text", "label": "Price", "attributeKey": "price", "default": "$29", "parentPanelId": "p_words",
+			"validation": { "required": true, "maxLength": 16 } },
+		{ "id": "c_period", "type": "text", "label": "Period", "attributeKey": "period", "default": "per month", "parentPanelId": "p_words",
+			"validation": { "maxLength": 30 } },
+		{ "id": "c_features", "type": "repeater", "label": "Features", "attributeKey": "features", "parentPanelId": "p_words",
+			"addButtonLabel": "Add feature", "collapsedTitle": "text", "max": 10,
+			"fields": [
+				{ "id": "text", "type": "text", "label": "Feature", "attributeKey": "text" }
+			],
+			"default": [
+				{ "_id": "f1", "text": "The first thing they get" },
+				{ "_id": "f2", "text": "The second thing they get" },
+				{ "_id": "f3", "text": "The third thing they get" }
+			] },
+
+		{ "id": "c_button", "type": "url", "label": "Button", "attributeKey": "button", "parentPanelId": "p_button",
+			"default": { "url": "/contact", "text": "Choose plan", "opensInNewTab": false } },
+
+		{ "id": "c_featured", "type": "toggle", "label": "Featured plan", "attributeKey": "featured", "default": false, "parentPanelId": "p_featured" },
+		{ "id": "c_badge", "type": "text", "label": "Badge", "attributeKey": "badge", "default": "Most popular", "parentPanelId": "p_featured",
+			"validation": { "maxLength": 24 },
+			"conditionalLogic": { "enabled": true, "rules": [ { "field": "featured", "operator": "==", "value": true } ] } }
+	]
+}

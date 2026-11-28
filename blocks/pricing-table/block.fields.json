@@ -1,0 +1,8 @@
+{
+	"controls": [
+		{ "id": "c_heading", "type": "text", "label": "Heading", "attributeKey": "heading", "default": "Plans and pricing",
+			"validation": { "maxLength": 60 } },
+		{ "id": "c_intro", "type": "textarea", "label": "Intro", "attributeKey": "intro", "default": "Pick the plan that fits. You can change it at any time.",
+			"validation": { "maxLength": 200 } }
+	]
+}
