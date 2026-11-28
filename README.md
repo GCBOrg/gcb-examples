@@ -96,6 +96,7 @@ If your front end is React, Vue, Svelte or another framework, keep `block.json` 
 
 ## Docs
 
+- [The docs as markdown](https://github.com/GCBOrg/gcb-docs)
 - [How to build a block](https://gutenbergcontrolblocks.com/guides/how-to-build-a-block/)
 - [Field reference](https://gutenbergcontrolblocks.com/docs/fields/): all 42 field types
 - [`llms.txt`](https://gutenbergcontrolblocks.com/llms.txt) and [`llms-full.txt`](https://gutenbergcontrolblocks.com/llms-full.txt) for AI coding agents
